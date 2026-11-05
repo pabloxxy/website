@@ -2,6 +2,8 @@
 
 Things to do:
 
+- Sotero Prieto (y otras constancias): está exagerado abrir toda una nueva ventana. Hacer algo como popup o algo así.
+
 - Photography: adjust caption font and size in photography. 
 
 - Photography: caption should not be wider than photo. Making caption size 0 does not work because before loading captions looks vertical and it is horrible.
