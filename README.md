@@ -2,7 +2,11 @@
 
 Things to do:
 
-- CV: TA for summer 2026 term (MSAC)
+- Email: I still have my email available in the code. Obfuscate scrapers.
+
+- CV: attendance to AMS sectional meeting, Cascadia combinatorics.
+
+- CV: TA for summer 2026 term (MSAC) & ProbDyn Seminar
 
 - CV style
 
