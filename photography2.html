@@ -1,5 +1,6 @@
 <!-- I want this page to be essentially just a simple layout of images. Each image needs to be displayed on its own so one can appreciate them slowly, one by one. -->
 <!-- Every line of code that follows is just here to make that in the best way that I can. -->
+<!-- Design is of course inspired by Wikipedia -->
 
 <!DOCTYPE html>
 <html lang="en">
@@ -53,7 +54,7 @@
   }
 
   figcaption {
-    font-family: sans-serif;
+    font-family: 'Chivo', sans-serif;
     font-size: min(30px, calc(14.144px * var(--scale)));
     line-height: 1.4em;
     color: #202122;
@@ -999,30 +1000,29 @@
       });
     });
 
-    // Position one particular figure.
-    
-function placeFigure(figure) {
+    // Function to position one particular figure.    
+    function placeFigure(figure) {
 
-  // Calculate the scale relative to a Wikipedia thumbnail.
-  const image = figure.querySelector('img');
-  const imageWidth = parseFloat(getComputedStyle(image).width);
-  figure.style.setProperty('--scale', imageWidth / 250);
+      // Calculate the scale relative to a Wikipedia thumbnail.
+      const image = figure.querySelector('img');
+      const imageWidth = parseFloat(getComputedStyle(image).width);
+      figure.style.setProperty('--scale', imageWidth / 250);
 
-  // Width of the usable browser viewport.
-  const screenWidth = document.documentElement.clientWidth;
+      // Width of the usable browser viewport.
+      const screenWidth = document.documentElement.clientWidth;
 
-  // Width of the entire figure.
-  const figureWidth = figure.getBoundingClientRect().width;
+      // Width of the entire figure.
+      const figureWidth = figure.getBoundingClientRect().width;
 
-  // Available horizontal space.
-  const freeSpace = Math.max(0, screenWidth - figureWidth);
+      // Available horizontal space.
+      const freeSpace = Math.max(0, screenWidth - figureWidth);
 
-  // Calculate the horizontal position.
-  const x = figure.randomX * freeSpace;
+      // Calculate the horizontal position.
+      const x = figure.randomX * freeSpace;
 
-  // Move the entire figure.
-  figure.style.transform = `translateX(${x}px)`;
-}
+      // Move the entire figure.
+      figure.style.transform = `translateX(${x}px)`;
+    }
 
 
     // Position every figure.
