@@ -14,7 +14,7 @@
   <link rel="preload" href="images/photography/-01.webp" as="image">
 
   <!-- Fonts -->
-  <link rel="preload" href="/fonts/Chivo-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/Chivo-Light.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/fonts.css">
 
   
@@ -76,6 +76,28 @@
     margin: 10vh auto 5vh;
     font-family: 'Chivo', sans-serif;
     text-decoration: none;
+  }
+
+  @media (max-width: 600px) {
+    figure {
+      border: none;
+      padding: 0;
+      background-color: transparent;
+    }
+
+    img {
+      border: none;
+      max-width: 90vw;
+      margin-bottom: 0;
+    }
+
+    figcaption {
+      padding: 0;
+      margin-top: 0.5em;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #54595d;
+    }
   }
 </style>
 
