@@ -2,8 +2,6 @@
 
 Things to do:
 
-- Email: I still have my email available in the code. Obfuscate scrapers.
-
 - CV: attendance to AMS sectional meeting, Cascadia combinatorics.
 
 - CV: TA for summer 2026 term (MSAC) & ProbDyn Seminar
@@ -13,10 +11,6 @@ Things to do:
 - Footer: CC license & AI disclaimer
 
 - Sotero Prieto (y otras constancias): está exagerado abrir toda una nueva ventana. Hacer algo como popup o algo así.
-
-- Photography: adjust caption font and size in photography. 
-
-- Photography: caption should not be wider than photo. Making caption size 0 does not work because before loading captions looks vertical and it is horrible.
 
 - Photography: add magnifying glass.
 
