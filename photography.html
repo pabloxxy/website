@@ -1,5 +1,6 @@
 <!-- I want this page to be essentially just a simple layout of images. Each image needs to be displayed on its own so one can appreciate them slowly, one by one. -->
 <!-- Every line of code that follows is just here to make that in the best way that I can. -->
+<!-- Design is of course inspired by Wikipedia -->
 
 <!DOCTYPE html>
 <html lang="en">
@@ -13,54 +14,93 @@
   <link rel="preload" href="images/photography/-01.webp" as="image">
 
   <!-- Fonts -->
-  <link rel="preload" href="/fonts/Chivo-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/Chivo-Light.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/fonts.css">
 
-  <style>
-    body {
-      margin: 0;
-      background-color: black;
+  
+<style>
+  body {
+    margin: 0;
+    background-color: white;
+  }
+
+  img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: calc(90vw / 1.04);
+    max-height: 70vh;
+    margin-bottom: calc(3px * var(--scale));
+    border: calc(1px * var(--scale)) solid #c8ccd1;
+    background-color: white;
+  }
+
+  figure {
+    --scale: 1;
+    width: fit-content;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin: 0 0 30vh;
+    padding: calc(3px * var(--scale))
+             calc(3px * var(--scale))
+             calc(6px * var(--scale));
+    border: calc(1px * var(--scale)) solid #c8ccd1;
+    background-color: #f8f9fa;
+  }
+
+  /* Margin on top of the first image */
+  figure:first-child {
+    margin-top: 4vh;
+  }
+
+  figcaption {
+    font-family: 'Chivo', sans-serif;
+    font-size: min(30px, calc(14.144px * var(--scale)));
+    font-weight: 300;
+    line-height: 1.4em;
+    color: #202122;
+    padding: 0 calc(3px * var(--scale));
+    overflow-wrap: anywhere;
+    contain: inline-size;
+  }
+
+  /* Back to the top button */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .back-to-top {
+    display: block;
+    color: #202122;
+    width: fit-content;
+    margin: 10vh auto 5vh;
+    font-family: 'Chivo', sans-serif;
+    text-decoration: none;
+  }
+
+  @media (max-width: 600px) {
+    figure {
+      border: none;
+      padding: 0;
+      background-color: transparent;
     }
 
     img {
-      display: block;
-      width: auto;
-      height: auto;
+      border: none;
       max-width: 90vw;
-      max-height: 70vh;
-      margin-bottom: 2vh;
-    }
-
-    figure {
-      width: fit-content;
-      max-width: 100%;
-      margin: 0 0 30vh;
-    }
-
-    /* Margin on top of the first image */
-    figure:first-child {
-      margin-top: 10vh;
+      margin-bottom: 0;
     }
 
     figcaption {
-      font-family: 'Chivo', sans-serif;
-      color:grey;
-      overflow-wrap: anywhere;
+      padding: 0;
+      margin-top: 0.5em;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #54595d;
     }
+  }
+</style>
 
-    /* Back to the top button */
-    html {
-      scroll-behavior: smooth;
-    }
-    .back-to-top {
-      display: block;
-      color: lightgrey;
-      width: fit-content;
-      margin: 10vh auto 5vh;
-      font-family: 'Chivo', sans-serif;
-      text-decoration: none;
-    }
-  </style>
 
   
 </head>
@@ -80,10 +120,7 @@
           height="2739"
         >
         <!-- Loading fast since its the first photo -->
-        <figcaption>ARM Cuauhtémoc (BE-01) leaving Victoria,</figcaption>
-        <figcaption>Fomapan 400 en Olympus OM1,</figcaption>
-        <figcaption>17 de septiembre de 2026.</figcaption>
-        <figcaption>Developed by myself with Kodak D76.</figcaption>
+        <figcaption>ARM <i>Cuauhtémoc</i> (BE-01) leaving Victoria. Fomapan 400 en Olympus OM-1 el 17 de septiembre de 2026. Developed by myself with Kodak D-76.</figcaption>
       </figure>
 
       <figure>
@@ -94,10 +131,7 @@
           width="4106"
           height="2575"
         >
-        <figcaption>Humpback whales at Race Rocks Ecological Reserve,</figcaption>
-        <figcaption>Fomapan 400 en Olympus OM1,</figcaption>
-        <figcaption>17 de septiembre de 2026.</figcaption>
-        <figcaption>Developed by myself with Kodak D76.</figcaption>
+        <figcaption>Humpback whales (<i>Megaptera novaeangliae</i>) at Race Rocks Ecological Reserve. Fomapan 400 en Olympus OM-1 el 17 de septiembre de 2026. Developed by myself with Kodak D-76.</figcaption>
       </figure>
 
       <figure>
@@ -108,10 +142,7 @@
           width="4405"
           height="2763"
         >
-        <figcaption>Humpback whale. I think her name was Vega,</figcaption>
-        <figcaption>Fomapan 400 en Olympus OM1,</figcaption>
-        <figcaption>17 de septiembre de 2026.</figcaption>
-        <figcaption>Developed by myself with Kodak D76.</figcaption>
+        <figcaption>Humpback whale (<i>Megaptera novaeangliae</i>). I think her name was Vega. Fomapan 400 en Olympus OM-1 el 17 de septiembre de 2026. Developed by myself with Kodak D-76.</figcaption>
       </figure>
 
       <figure>
@@ -122,10 +153,7 @@
           width="4300"
           height="2773"
         >
-        <figcaption>Seabird,</figcaption>
-        <figcaption>Fomapan 400 en Olympus OM1,</figcaption>
-        <figcaption>17 de septiembre de 2026.</figcaption>
-        <figcaption>Developed by myself with Kodak D76.</figcaption>
+        <figcaption>Seabird. Fomapan 400 en Olympus OM-1 el 17 de septiembre de 2026. Developed by myself with Kodak D-76.</figcaption>
       </figure>
 
       <figure>
@@ -136,10 +164,7 @@
           width="2848"
           height="4427"
         >
-        <figcaption><i>Welcome Figure</i> (1997) by Susan Point (Musqueam), Museum of Anthropology at UBC,</figcaption>
-        <figcaption>Fomapan 400 en Olympus OM1,</figcaption>
-        <figcaption>19 de septiembre de 2026.</figcaption>
-        <figcaption>Developed by myself with Kodak D76.</figcaption>
+        <figcaption><i>Welcome Figure</i> (1997) by Susan Point (Musqueam), Museum of Anthropology at UBC. Fomapan 400 en Olympus OM-1 el 19 de septiembre de 2026. Developed by myself with Kodak D-76.</figcaption>
       </figure>
 
       <figure>
@@ -151,9 +176,7 @@
           width="2075"
           height="3130"
         >
-        <figcaption>Gia y el perro Gala en la Casa-Estudio de Max Cetto,</figcaption>
-        <figcaption>Mr. Negative's Tattoo Flash color film en Olympus Accura,</figcaption>
-        <figcaption>31 de agosto de 2026.</figcaption>
+        <figcaption>Gia y el perro Gala en la Casa-Estudio de Max Cetto. Mr. Negative's Tattoo Flash color film en Olympus Accura el 31 de agosto de 2026.</figcaption>
       </figure>
 
       <figure>
@@ -164,9 +187,7 @@
           width="3130"
           height="2075"
         >
-        <figcaption>Gia en la Casa-Estudio de Max Cetto,</figcaption>
-        <figcaption>Mr. Negative's Tattoo Flash color film en Olympus Accura,</figcaption>
-        <figcaption>31 de agosto de 2026.</figcaption>
+        <figcaption>Gia en la Casa-Estudio de Max Cetto. Mr. Negative's Tattoo Flash color film en Olympus Accura el 31 de agosto de 2026.</figcaption>
       </figure>
 
       <figure>
@@ -177,9 +198,7 @@
           width="2075"
           height="3130"
         >
-        <figcaption>Gia en la Casa-Estudio de Max Cetto,</figcaption>
-        <figcaption>Mr. Negative's Tattoo Flash color film en Olympus Accura,</figcaption>
-        <figcaption>31 de agosto de 2026.</figcaption>
+        <figcaption>Gia en la Casa-Estudio de Max Cetto. Mr. Negative's Tattoo Flash color film en Olympus Accura el 31 de agosto de 2026.</figcaption>
       </figure>
 
       <figure>
@@ -190,9 +209,7 @@
           width="3130"
           height="2075"
         >
-        <figcaption>Mercado de Coyoacán,</figcaption>
-        <figcaption>Mr. Negative's Tattoo Flash color film en Olympus Accura,</figcaption>
-        <figcaption>31 de agosto de 2026.</figcaption>
+        <figcaption>Mercado de Coyoacán. Mr. Negative's Tattoo Flash color film en Olympus Accura el 31 de agosto de 2026.</figcaption>
       </figure>
 
       <figure>
@@ -203,9 +220,7 @@
           width="3130"
           height="2075"
         >
-        <figcaption>Gia y sus Tabi en Casa Pedregal,</figcaption>
-        <figcaption>Mr. Negative's Tattoo Flash color film en Olympus Accura,</figcaption>
-        <figcaption>30 de agosto de 2026.</figcaption>
+        <figcaption>Gia y sus <i>tabi</i> en Casa Pedregal. Mr. Negative's Tattoo Flash color film en Olympus Accura el 30 de agosto de 2026.</figcaption>
       </figure>
 
       <!-- <figure>
@@ -216,10 +231,7 @@
           width="3660"
           height="3635"
         >
-        <figcaption>Giana in Tucson,</figcaption>
-        <figcaption>Ilford HP5 on Yashica-24,</figcaption>
-        <figcaption>July, 2026.</figcaption>
-        <figcaption>Developed by myself with Kodak D76.</figcaption>
+        <figcaption>Giana in Tucson. Ilford HP5 on Yashica-24. July, 2026. Developed by myself with Kodak D-76.</figcaption>
       </figure> -->
 
 
@@ -233,9 +245,7 @@
           width="3130"
           height="2075"
         >
-        <figcaption>Hydrangeas over a fence,</figcaption>
-        <figcaption>Kodak Ultramax on Olympus Accura,</figcaption>
-        <figcaption>July 1st, 2026 (Canada Day).</figcaption>
+        <figcaption>Hydrangeas over a fence. Kodak Ultramax on Olympus Accura. July 1, 2026 (Canada Day).</figcaption>
       </figure>
 
       <figure>
@@ -246,9 +256,7 @@
           width="3130"
           height="2075"
         >
-        <figcaption>Canadian Pacific Lawn Bowling and Croquet Club,</figcaption>
-        <figcaption>Kodak Ultramax on Olympus Accura,</figcaption>
-        <figcaption>July 1st, 2026 (Canada Day).</figcaption>
+        <figcaption>Canadian Pacific Lawn Bowling and Croquet Club. Kodak Ultramax on Olympus Accura. July 1, 2026 (Canada Day).</figcaption>
       </figure>
 
       <figure>
@@ -259,9 +267,7 @@
           width="2075"
           height="3130"
         >
-        <figcaption>Statue of Queen Victoria at BC Parliament Buildings,</figcaption>
-        <figcaption>Kodak Ultramax on Olympus Accura,</figcaption>
-        <figcaption>July 1st, 2026 (Canada Day).</figcaption>
+        <figcaption>Statue of Queen Victoria at BC Parliament Buildings. Kodak Ultramax on Olympus Accura. July 1, 2026 (Canada Day).</figcaption>
       </figure>
 
       <figure>
@@ -272,9 +278,7 @@
           width="2075"
           height="3130"
         >
-        <figcaption>Hanging flower basket in downtown Victoria,</figcaption>
-        <figcaption>Kodak Ultramax on Olympus Accura,</figcaption>
-        <figcaption>July 1st, 2026 (Canada Day).</figcaption>
+        <figcaption>Hanging flower basket in downtown Victoria. Kodak Ultramax on Olympus Accura. July 1, 2026 (Canada Day).</figcaption>
       </figure>
 
       <figure>
@@ -285,9 +289,7 @@
           width="3130"
           height="2075"
         >
-        <figcaption>Fisgard street in downtown Victoria,</figcaption>
-        <figcaption>Kodak Ultramax on Olympus Accura,</figcaption>
-        <figcaption>June, 2026.</figcaption>
+        <figcaption>Fisgard street in downtown Victoria. Kodak Ultramax on Olympus Accura. June, 2026.</figcaption>
       </figure>
 
       <figure>
@@ -298,9 +300,7 @@
           width="2075"
           height="3130"
         >
-        <figcaption>Fisgard street in downtown Victoria,</figcaption>
-        <figcaption>Kodak Ultramax on Olympus Accura,</figcaption>
-        <figcaption>June, 2026.</figcaption>
+        <figcaption>Fisgard street in downtown Victoria. Kodak Ultramax on Olympus Accura. June, 2026.</figcaption>
       </figure>
 
       <figure>
@@ -311,9 +311,7 @@
           width="2977"
           height="1974"
         >
-        <figcaption>Columbian black-tailed deer (<i>Odocoileus hemionus columbianus</i>),</figcaption>
-        <figcaption>Kodak Ultramax on Olympus Accura,</figcaption>
-        <figcaption>June, 2026.</figcaption>
+        <figcaption>Columbian black-tailed deer (<i>Odocoileus hemionus columbianus</i>). Kodak Ultramax on Olympus Accura. June, 2026.</figcaption>
       </figure>
 
       <figure>
@@ -324,9 +322,7 @@
           width="3130"
           height="2075"
         >
-        <figcaption>Kesav and Maria in Mt. Finlayson,</figcaption>
-        <figcaption>Kodak Ultramax on Olympus Accura,</figcaption>
-        <figcaption>June 12th, 2026.</figcaption>
+        <figcaption>Kesav and Maria in Mt. Finlayson. Kodak Ultramax on Olympus Accura. June 12, 2026.</figcaption>
       </figure>
 
       <figure>
@@ -337,10 +333,7 @@
           width="3604"
           height="3708"
         >
-        <figcaption>Gourab, Maria, Kesav and Swarnadeep at Mt. Finlayson,</figcaption>
-        <figcaption>Fomapan 400 on Yashica-24,</figcaption>
-        <figcaption>June 12th, 2026.</figcaption>
-        <figcaption>Developed by myself with Kodak D76.</figcaption>
+        <figcaption>Gourab, Maria, Kesav and Swarnadeep at Mt. Finlayson. Fomapan 400 on Yashica-24. June 12, 2026. Developed by myself with Kodak D-76.</figcaption>
       </figure>
 
       <figure>
@@ -351,10 +344,7 @@
           width="3604"
           height="3708"
         >
-        <figcaption>Kesav and Gourab at Mt. Finlayson,</figcaption>
-        <figcaption>Fomapan 400 on Yashica-24,</figcaption>
-        <figcaption>June 12th, 2026.</figcaption>
-        <figcaption>Developed by myself with Kodak D76.</figcaption>
+        <figcaption>Kesav and Gourab at Mt. Finlayson. Fomapan 400 on Yashica-24. June 12, 2026. Developed by myself with Kodak D-76.</figcaption>
       </figure>
 
       <figure>
@@ -365,10 +355,7 @@
           width="3604"
           height="3708"
         >
-        <figcaption>Big tree in Gordon Head,</figcaption>
-        <figcaption>Fomapan 400 on Yashica-24,</figcaption>
-        <figcaption>June, 2026.</figcaption>
-        <figcaption>Developed by myself with Kodak D76.</figcaption>
+        <figcaption>Big tree in Gordon Head. Fomapan 400 on Yashica-24. June, 2026. Developed by myself with Kodak D-76.</figcaption>
       </figure>
 
       <figure>
@@ -379,10 +366,7 @@
           width="3604"
           height="3708"
         >
-        <figcaption>Two trees I like a lot in Gordon Head,</figcaption>
-        <figcaption>Fomapan 400 on Yashica-24,</figcaption>
-        <figcaption>June, 2026.</figcaption>
-        <figcaption>Developed by myself with Kodak D76.</figcaption>
+        <figcaption>Two trees I like a lot in Gordon Head. Fomapan 400 on Yashica-24. June, 2026. Developed by myself with Kodak D-76.</figcaption>
       </figure>
 
       <figure>
@@ -393,10 +377,7 @@
           width="3604"
           height="3708"
         >
-        <figcaption>A house I like on McKenzie Avenue,</figcaption>
-        <figcaption>Fomapan 400 on Yashica-24,</figcaption>
-        <figcaption>June, 2026.</figcaption>
-        <figcaption>Developed by myself with Kodak D76.</figcaption>
+        <figcaption>A house I like on McKenzie Avenue. Fomapan 400 on Yashica-24. June, 2026. Developed by myself with Kodak D-76.</figcaption>
       </figure>
 
       <figure>
@@ -407,10 +388,7 @@
           width="3561"
           height="3635"
         >
-        <figcaption>Hollydene Beach, Saanich, BC,</figcaption>
-        <figcaption>Kentmere Pan 200 on Yashica-24,</figcaption>
-        <figcaption>May 17th, 2026.</figcaption>
-        <figcaption>Developed by myself (quite poorly) with Kodak D76.</figcaption>
+        <figcaption>Hollydene Beach, Saanich, BC. Kentmere Pan 200 on Yashica-24. May 17, 2026. Developed by myself (quite poorly) with Kodak D-76.</figcaption>
       </figure>
 
       <figure>
@@ -421,10 +399,7 @@
           width="3684"
           height="3635"
         >
-        <figcaption>Hollydene Beach, Saanich, BC,</figcaption>
-        <figcaption>Kentmere Pan 200 on Yashica-24,</figcaption>
-        <figcaption>May 17th, 2026.</figcaption>
-        <figcaption>Developed by myself (quite poorly) with Kodak D76.</figcaption>
+        <figcaption>Hollydene Beach, Saanich, BC. Kentmere Pan 200 on Yashica-24. May 17, 2026. Developed by myself (quite poorly) with Kodak D-76.</figcaption>
       </figure>
 
       <figure>
@@ -435,10 +410,7 @@
           width="3684"
           height="3635"
         >
-        <figcaption>Hollydene Beach, Saanich, BC,</figcaption>
-        <figcaption>Kentmere Pan 200 on Yashica-24,</figcaption>
-        <figcaption>May 17th, 2026.</figcaption>
-        <figcaption>Developed by myself (quite poorly) with Kodak D76.</figcaption>
+        <figcaption>Hollydene Beach, Saanich, BC. Kentmere Pan 200 on Yashica-24. May 17, 2026. Developed by myself (quite poorly) with Kodak D-76.</figcaption>
       </figure>
 
       <figure>
@@ -449,10 +421,7 @@
           width="3130"
           height="2075"
         >
-        <figcaption>A discussion with Kesav Krishnan,</figcaption>
-        <figcaption>Kentmere Pan 400 on Olympus OM1,</figcaption>
-        <figcaption>June 4, 2026.</figcaption>
-        <figcaption>Developed by myself with Kodak D76.</figcaption>
+        <figcaption>A discussion with Kesav Krishnan. Kentmere Pan 400 on Olympus OM-1. June 4, 2026. Developed by myself with Kodak D-76.</figcaption>
       </figure>
 
       <figure>
@@ -463,10 +432,7 @@
           width="3130"
           height="2075"
         >
-        <figcaption>Galloping Goose Regional Trail,</figcaption>
-        <figcaption>Kentmere Pan 400 on Olympus OM1,</figcaption>
-        <figcaption>May 31, 2026.</figcaption>
-        <figcaption>Developed by myself with Kodak D76.</figcaption>
+        <figcaption>Galloping Goose Regional Trail. Kentmere Pan 400 on Olympus OM-1. May 31, 2026. Developed by myself with Kodak D-76.</figcaption>
       </figure>
 
 
@@ -484,9 +450,7 @@
           width="4341"
           height="2784"
         >
-        <figcaption>El mar en San Carlos, Sonora</figcaption>
-        <figcaption>Harman RED (redscale film),</figcaption>
-        <figcaption>noviembre de 2025.</figcaption>
+        <figcaption>El mar en San Carlos, Sonora. Harman RED (redscale film). Noviembre de 2025.</figcaption>
       </figure>
 
       <figure>
@@ -497,9 +461,7 @@
           width="4416"
           height="2805"
         >
-        <figcaption>Gia y yo en San Carlos, Sonora</figcaption>
-        <figcaption>Harman RED (redscale film),</figcaption>
-        <figcaption>noviembre de 2025.</figcaption>
+        <figcaption>Gia y yo en San Carlos, Sonora. Harman RED (redscale film). Noviembre de 2025.</figcaption>
       </figure>
 
       <figure>
@@ -510,9 +472,7 @@
           width="2816"
           height="4416"
         >
-        <figcaption>Un coche en Hermosillo, Sonora</figcaption>
-        <figcaption>Harman RED (redscale film),</figcaption>
-        <figcaption>noviembre de 2025.</figcaption>
+        <figcaption>Un coche en Hermosillo, Sonora. Harman RED (redscale film). Noviembre de 2025.</figcaption>
       </figure>
 
       <figure>
@@ -523,9 +483,7 @@
           width="4416"
           height="2827"
         >
-        <figcaption>Ghost Ranch, Tucson,</figcaption>
-        <figcaption>Harman RED (redscale film),</figcaption>
-        <figcaption>noviembre de 2025.</figcaption>
+        <figcaption>Ghost Ranch, Tucson. Harman RED (redscale film). Noviembre de 2025.</figcaption>
       </figure>
 
       <figure>
@@ -536,9 +494,7 @@
           width="4405"
           height="2816"
         >
-        <figcaption>Very old bus Gia and I rode in Tucson,</figcaption>
-        <figcaption>Harman RED (redscale film),</figcaption>
-        <figcaption>noviembre de 2025.</figcaption>
+        <figcaption>Very old bus Gia and I rode in Tucson. Harman RED (redscale film). Noviembre de 2025.</figcaption>
       </figure>
 
       <figure>
@@ -549,9 +505,7 @@
           width="2383"
           height="3854"
         >
-        <figcaption>Edificio del Banco de México, Centro Histórico, CDMX,</figcaption>
-        <figcaption>Kodak Portra 400 en Olympus OM1,</figcaption>
-        <figcaption>octubre de 2025.</figcaption>
+        <figcaption>Edificio del Banco de México, Centro Histórico, CDMX. Kodak Portra 400 en Olympus OM-1. Octubre de 2025.</figcaption>
       </figure>
 
       <figure>
@@ -562,9 +516,7 @@
           width="2601"
           height="4211"
         >
-        <figcaption>El rey de las micas, Centro Histórico, CDMX,</figcaption>
-        <figcaption>Kodak Portra 400 en Olympus OM1,</figcaption>
-        <figcaption>octubre de 2025.</figcaption>
+        <figcaption>El rey de las micas, Centro Histórico, CDMX. Kodak Portra 400 en Olympus OM-1. Octubre de 2025.</figcaption>
       </figure>
 
       <figure>
@@ -575,9 +527,7 @@
           width="4382"
           height="2762"
         >
-        <figcaption>El Rodri en el estudio de Eles Crew,</figcaption>
-        <figcaption>Kodak Portra 400 en Olympus OM1,</figcaption>
-        <figcaption>octubre de 2025.</figcaption>
+        <figcaption>El Rodri en el estudio de Eles Crew. Kodak Portra 400 en Olympus OM-1. Octubre de 2025.</figcaption>
       </figure>
 
       <figure>
@@ -588,9 +538,7 @@
           width="2565"
           height="4053"
         >
-        <figcaption>Gato en la colonia Ajusco,</figcaption>
-        <figcaption>Kodak Portra 400 en Olympus OM1,</figcaption>
-        <figcaption>octubre 2025.</figcaption>
+        <figcaption>Gato en la colonia Ajusco. Kodak Portra 400 en Olympus OM-1. Octubre 2025.</figcaption>
       </figure>
 
       <figure>
@@ -601,9 +549,7 @@
           width="2012"
           height="1334"
         >
-        <figcaption>Langosta en el súper,</figcaption>
-        <figcaption>Arista 400 en FED2,</figcaption>
-        <figcaption>octubre de 2025.</figcaption>
+        <figcaption>Langosta en el súper. Arista 400 en FED2. Octubre de 2025.</figcaption>
       </figure>
 
       <figure>
@@ -614,9 +560,7 @@
           width="2012"
           height="1334"
         >
-        <figcaption>El gato Luis en la secadora,</figcaption>
-        <figcaption>Arista 400 en FED2,</figcaption>
-        <figcaption>octubre de 2025.</figcaption>
+        <figcaption>El gato Luis en la secadora. Arista 400 en FED2. Octubre de 2025.</figcaption>
       </figure>
 
       <figure>
@@ -627,9 +571,7 @@
           width="1977"
           height="1311"
         >
-        <figcaption>Clósets desarmables,</figcaption>
-        <figcaption>Arista 400 en FED2,</figcaption>
-        <figcaption>octubre de 2025.</figcaption>
+        <figcaption>Clósets desarmables. Arista 400 en FED2. Octubre de 2025.</figcaption>
       </figure>
 
       <figure>
@@ -640,9 +582,7 @@
           width="2012"
           height="1334"
         >
-        <figcaption>El gato Luis,</figcaption>
-        <figcaption>Arista 400 en FED2,</figcaption>
-        <figcaption>octubre de 2025.</figcaption>
+        <figcaption>El gato Luis. Arista 400 en FED2. Octubre de 2025.</figcaption>
       </figure>
 
       <figure>
@@ -651,9 +591,7 @@
           alt="Description of the photograph"
           loading="lazy"
         >
-        <figcaption>Rodrigo Mendoza a.k.a el Rodri,</figcaption>
-        <figcaption>Harman Phoenix II (+1) en Olympus OM1,</figcaption>
-        <figcaption>septiembre de 2025.</figcaption>
+        <figcaption>Rodrigo Mendoza a.k.a el Rodri. Harman Phoenix II (+1) en Olympus OM-1. Septiembre de 2025.</figcaption>
       </figure>
 
       <!-- <figure>
@@ -662,9 +600,7 @@
           alt="Description of the photograph"
           loading="lazy"
         >
-        <figcaption>Adrián a.k.a Lito,</figcaption>
-        <figcaption>Harman Phoenix II (+1) en Olympus OM1,</figcaption>
-        <figcaption>septiembre de 2025.</figcaption>
+        <figcaption>Adrián a.k.a Lito. Harman Phoenix II (+1) en Olympus OM-1. Septiembre de 2025.</figcaption>
       </figure> -->
 
       <figure>
@@ -673,9 +609,7 @@
           alt="Description of the photograph"
           loading="lazy"
         >
-        <figcaption>Un tatuaje de Eles Crew,</figcaption>
-        <figcaption>Harman Phoenix II (+1) en Olympus OM1,</figcaption>
-        <figcaption>septiembre de 2025.</figcaption>
+        <figcaption>Un tatuaje de Eles Crew. Harman Phoenix II (+1) en Olympus OM-1. Septiembre de 2025.</figcaption>
       </figure>
 
       <figure>
@@ -684,9 +618,7 @@
           alt="Description of the photograph"
           loading="lazy"
         >
-        <figcaption>La rana Yoko,</figcaption>
-        <figcaption>Harman Phoenix II (+1) en Olympus OM1,</figcaption>
-        <figcaption>septiembre de 2025.</figcaption>
+        <figcaption>La rana Yoko. Harman Phoenix II (+1) en Olympus OM-1. Septiembre de 2025.</figcaption>
       </figure>
 
       <figure>
@@ -695,9 +627,7 @@
           alt="Description of the photograph"
           loading="lazy"
         >
-        <figcaption>Eles Crew trabajando en <i>Robopuercop</i>,</figcaption>
-        <figcaption>Harman Phoenix II (+1) en Olympus OM1,</figcaption>
-        <figcaption>septiembre de 2025.</figcaption>
+        <figcaption>Eles Crew trabajando en <i>Robopuercop</i>. Harman Phoenix II (+1) en Olympus OM-1. Septiembre de 2025.</figcaption>
       </figure>
 
       <figure>
@@ -706,9 +636,7 @@
           alt="Description of the photograph"
           loading="lazy"
         >
-        <figcaption>The Mini Time Machine Museum of Miniatures,</figcaption>
-        <figcaption>Kodak Portra 160 en Olympus OM1,</figcaption>
-        <figcaption>24 de agosto de 2025.</figcaption>
+        <figcaption>The Mini Time Machine Museum of Miniatures. Kodak Portra 160 en Olympus OM-1 el 24 de agosto de 2025.</figcaption>
       </figure>
 
       <figure>
@@ -717,9 +645,7 @@
           alt="Description of the photograph"
           loading="lazy"
         >
-        <figcaption>Gia's laundry,</figcaption>
-        <figcaption>Kodak Portra 160 en Olympus OM1,</figcaption>
-        <figcaption>agosto de 2025.</figcaption>
+        <figcaption>Gia's laundry. Kodak Portra 160 en Olympus OM-1. Agosto de 2025.</figcaption>
       </figure>
 
       <figure>
@@ -728,9 +654,7 @@
           alt="Description of the photograph"
           loading="lazy"
         >
-        <figcaption>Tombstone, AZ,</figcaption>
-        <figcaption>Kodak Portra 160 en Olympus OM1,</figcaption>
-        <figcaption>19 de agosto de 2025.</figcaption>
+        <figcaption>Tombstone, Arizona. Kodak Portra 160 en Olympus OM-1 el 19 de agosto de 2025.</figcaption>
       </figure>
 
       <figure>
@@ -739,9 +663,7 @@
           alt="Description of the photograph"
           loading="lazy"
         >
-        <figcaption>Tombstone, AZ,</figcaption>
-        <figcaption>Kodak Portra 160 en Olympus OM1,</figcaption>
-        <figcaption>19 de agosto de 2025.</figcaption>
+        <figcaption>Tombstone, Arizona. Kodak Portra 160 en Olympus OM-1 el 19 de agosto de 2025.</figcaption>
       </figure>
 
       <figure>
@@ -750,9 +672,7 @@
           alt="Description of the photograph"
           loading="lazy"
         >
-        <figcaption>Gia looking at the largest rose bush in the world in Tombstone, AZ,</figcaption>
-        <figcaption>Kodak Portra 160 en Olympus OM1,</figcaption>
-        <figcaption>19 de agosto de 2025.</figcaption>
+        <figcaption>Gia looking at the largest rose bush in the world in Tombstone, Arizona. Kodak Portra 160 en Olympus OM-1 el 19 de agosto de 2025.</figcaption>
       </figure>
 
       <figure>
@@ -761,9 +681,7 @@
           alt="Description of the photograph"
           loading="lazy"
         >
-        <figcaption>Bangkok Cafe (RIP) en Tucson,</figcaption>
-        <figcaption>Kodak Portra 160 en Olympus OM1,</figcaption>
-        <figcaption>agosto de 2025.</figcaption>
+        <figcaption>Bangkok Cafe (&#10013;) en Tucson. Kodak Portra 160 en Olympus OM-1. Agosto de 2025.</figcaption>
       </figure>
 
       <figure>
@@ -772,9 +690,7 @@
           alt="Description of the photograph"
           loading="lazy"
         >
-        <figcaption>Catalina mountains and a small rainbow,</figcaption>
-        <figcaption>Kodak Portra 160 en Olympus OM1,</figcaption>
-        <figcaption>agosto de 2025.</figcaption>
+        <figcaption>Catalina mountains and a small rainbow. Kodak Portra 160 en Olympus OM-1. Agosto de 2025.</figcaption>
       </figure>
 
       <figure>
@@ -783,9 +699,7 @@
           alt="Description of the photograph"
           loading="lazy"
         >
-        <figcaption><i>Chulada de spot</i> (en proceso) de Eles Crew,</figcaption>
-        <figcaption>Fomapan 400 en Olympus OM1,</figcaption>
-        <figcaption>agosto de 2025.</figcaption>
+        <figcaption><i>Chulada de spot</i> (en proceso) de Eles Crew. Fomapan 400 en Olympus OM-1. Agosto de 2025.</figcaption>
       </figure>
 
       <figure>
@@ -794,9 +708,7 @@
           alt="Description of the photograph"
           loading="lazy"
         >
-        <figcaption>Eles Crew trabajando en <i>Robopuercop</i>,</figcaption>
-        <figcaption>Fomapan 400 en Olympus OM1,</figcaption>
-        <figcaption>agosto de 2025.</figcaption>
+        <figcaption>Eles Crew trabajando en <i>Robopuercop</i>. Fomapan 400 en Olympus OM-1. Agosto de 2025.</figcaption>
       </figure>
 
       <figure>
@@ -805,9 +717,7 @@
           alt="Description of the photograph"
           loading="lazy"
         >
-        <figcaption>Eles Crew trabajando en <i>Robopuercop</i>,</figcaption>
-        <figcaption>Fomapan 400 en Olympus OM1,</figcaption>
-        <figcaption>agosto de 2025.</figcaption>
+        <figcaption>Eles Crew trabajando en <i>Robopuercop</i>. Fomapan 400 en Olympus OM-1. Agosto de 2025.</figcaption>
       </figure>
 
       <figure>
@@ -816,9 +726,7 @@
           alt="Description of the photograph"
           loading="lazy"
         >
-        <figcaption><i>Temporal ventaja</i>, instalación de Mauro Giaconi en Arte Abierto,</figcaption>
-        <figcaption>Fomapan 400 en Olympus OM1,</figcaption>
-        <figcaption>agosto de 2025.</figcaption>
+        <figcaption><i>Temporal ventaja</i>, instalación de Mauro Giaconi en Arte Abierto. Fomapan 400 en Olympus OM-1. Agosto de 2025.</figcaption>
       </figure>
 
       <figure>
@@ -827,9 +735,7 @@
           alt="Description of the photograph"
           loading="lazy"
         >
-        <figcaption><i>Temporal ventaja</i>, instalación de Mauro Giaconi en Arte Abierto,</figcaption>
-        <figcaption>Fomapan 400 en Olympus OM1,</figcaption>
-        <figcaption>agosto de 2025.</figcaption>
+        <figcaption><i>Temporal ventaja</i>, instalación de Mauro Giaconi en Arte Abierto. Fomapan 400 en Olympus OM-1. Agosto de 2025.</figcaption>
       </figure>
 
       <figure>
@@ -838,9 +744,7 @@
           alt="Description of the photograph"
           loading="lazy"
         >
-        <figcaption>Aeropuerto Internacional de la Ciudad de México,</figcaption>
-        <figcaption>Fomapan 400 en Olympus OM1,</figcaption>
-        <figcaption>26 de agosto de 2025.</figcaption>
+        <figcaption>Aeropuerto Internacional de la Ciudad de México. Fomapan 400 en Olympus OM-1 el 26 de agosto de 2025.</figcaption>
       </figure>
 
       <figure>
@@ -849,9 +753,7 @@
           alt="Description of the photograph"
           loading="lazy"
         >
-        <figcaption>Giana y el perro Prieto,</figcaption>
-        <figcaption>Fomapan 400 en Olympus OM1,</figcaption>
-        <figcaption>agosto de 2025.</figcaption>
+        <figcaption>Giana y el perro Prieto. Fomapan 400 en Olympus OM-1. Agosto de 2025.</figcaption>
       </figure>
 
       <figure>
@@ -860,9 +762,7 @@
           alt="Description of the photograph"
           loading="lazy"
         >
-        <figcaption>Vírgen de Guadalupe en camión,</figcaption>
-        <figcaption>Kodak Gold en Olympus Accura,</figcaption>
-        <figcaption>agosto de 2025.</figcaption>
+        <figcaption>Vírgen de Guadalupe en camión. Kodak Gold en Olympus Accura. Agosto de 2025.</figcaption>
       </figure>
 
       <figure>
@@ -871,9 +771,7 @@
           alt="Description of the photograph"
           loading="lazy"
         >
-        <figcaption>Estudio de Ángela Leyva,</figcaption>
-        <figcaption>Kodak Gold en Olympus Accura,</figcaption>
-        <figcaption>6 de agosto de 2025.</figcaption>
+        <figcaption>Estudio de Ángela Leyva. Kodak Gold en Olympus Accura el 6 de agosto de 2025.</figcaption>
       </figure>
 
       <figure>
@@ -882,9 +780,7 @@
           alt="Description of the photograph"
           loading="lazy"
         >
-        <figcaption>Estudio de Ángela Leyva,</figcaption>
-        <figcaption>Kodak Gold en Olympus Accura,</figcaption>
-        <figcaption>6 de agosto de 2025.</figcaption>
+        <figcaption>Estudio de Ángela Leyva. Kodak Gold en Olympus Accura el 6 de agosto de 2025.</figcaption>
       </figure>
 
       <!-- Possible page break -->
@@ -895,9 +791,7 @@
           alt="Description of the photograph"
           loading="lazy"
         >
-        <figcaption>Árbol caído en Coyoacán,</figcaption>
-        <figcaption>Kodak Gold en Olympus Accura,</figcaption>
-        <figcaption>junio de 2025.</figcaption>
+        <figcaption>Árbol caído en Coyoacán. Kodak Gold en Olympus Accura. Junio de 2025.</figcaption>
       </figure>
 
       <figure>
@@ -906,9 +800,7 @@
           alt="Description of the photograph"
           loading="lazy"
         >
-        <figcaption>Giana en la fuente de los coyotes en Coyoacán,</figcaption>
-        <figcaption>Kodak Gold en Olympus Accura,</figcaption>
-        <figcaption>junio de 2025.</figcaption>
+        <figcaption>Giana en la fuente de los coyotes en Coyoacán. Kodak Gold en Olympus Accura. Junio de 2025.</figcaption>
       </figure>
 
       <figure>
@@ -917,9 +809,7 @@
           alt="Description of the photograph"
           loading="lazy"
         >
-        <figcaption>Giana en Coyoacán,</figcaption>
-        <figcaption>Kodak Gold en Olympus Accura,</figcaption>
-        <figcaption>junio de 2025.</figcaption>
+        <figcaption>Giana en Coyoacán. Kodak Gold en Olympus Accura. Junio de 2025.</figcaption>
       </figure>
 
       <figure>
@@ -928,9 +818,7 @@
           alt="Description of the photograph"
           loading="lazy"
         >
-        <figcaption>Gia y Pablo en el baño de la Casa Luis Barragán,</figcaption>
-        <figcaption>Expired Fujifilm Eterna en Olympus OM1,</figcaption>
-        <figcaption>30 de junio de 2025.</figcaption>
+        <figcaption>Gia y Pablo en el baño de la Casa Luis Barragán. Expired Fujifilm Eterna en Olympus OM-1 el 30 de junio de 2025.</figcaption>
       </figure>
 
       <figure>
@@ -939,9 +827,7 @@
           alt="Description of the photograph"
           loading="lazy"
         >
-        <figcaption>Casa Luis Barragán,</figcaption>
-        <figcaption>Expired Fujifilm Eterna en Olympus OM1,</figcaption>
-        <figcaption>30 de junio de 2025.</figcaption>
+        <figcaption>Casa Luis Barragán. Expired Fujifilm Eterna en Olympus OM-1 el 30 de junio de 2025.</figcaption>
       </figure>
 
       <figure>
@@ -950,9 +836,7 @@
           alt="Description of the photograph"
           loading="lazy"
         >
-        <figcaption>Xochimilco,</figcaption>
-        <figcaption>Expired Fujifilm Eterna en Olympus OM1,</figcaption>
-        <figcaption>29 de junio de 2025</figcaption>
+        <figcaption>Xochimilco. Expired Fujifilm Eterna en Olympus OM-1 el 29 de junio de 2025</figcaption>
       </figure>
 
       <figure>
@@ -961,9 +845,7 @@
           alt="Description of the photograph"
           loading="lazy"
         >
-        <figcaption>Perrito Chihuahua en Xochimilco,</figcaption>
-        <figcaption>Flic Film's Street Savvy en Olympus OM1,</figcaption>
-        <figcaption>29 de junio de 2025.</figcaption>
+        <figcaption>Perrito Chihuahua en Xochimilco. Flic Film's Street Savvy en Olympus OM-1 el 29 de junio de 2025.</figcaption>
       </figure>
 
       <figure>
@@ -972,9 +854,7 @@
           alt="Description of the photograph"
           loading="lazy"
         >
-        <figcaption>Gia en Xochimilco,</figcaption>
-        <figcaption>Flic Film's Street Savvy en Olympus OM1,</figcaption>
-        <figcaption>29 de junio de 2025.</figcaption>
+        <figcaption>Gia en Xochimilco. Flic Film's Street Savvy en Olympus OM-1 el 29 de junio de 2025.</figcaption>
       </figure>
 
       <figure>
@@ -983,9 +863,7 @@
           alt="Description of the photograph"
           loading="lazy"
         >
-        <figcaption>Garza blanca (<i>Ardea alba</i>) en Xochimilco,</figcaption>
-        <figcaption>Flic Film's Street Savvy en Olympus OM1,</figcaption>
-        <figcaption>29 de junio de 2025.</figcaption>
+        <figcaption>Garza blanca (<i>Ardea alba</i>) en Xochimilco. Flic Film's Street Savvy en Olympus OM-1 el 29 de junio de 2025.</figcaption>
       </figure>
 
       <figure>
@@ -994,9 +872,7 @@
           alt="Description of the photograph"
           loading="lazy"
         >
-        <figcaption>Perro de agua (<i>Nycticorax nycticorax</i>) en Xochimilco,</figcaption>
-        <figcaption>Kodak Tri-X en Olympus OM1,</figcaption>
-        <figcaption>29 de junio de 2025.</figcaption>
+        <figcaption>Perro de agua (<i>Nycticorax nycticorax</i>) en Xochimilco. Kodak Tri-X en Olympus OM-1 el 29 de junio de 2025.</figcaption>
       </figure>
 
       <figure>
@@ -1005,9 +881,7 @@
           alt="Description of the photograph"
           loading="lazy"
         >
-        <figcaption>Teotihuacán,</figcaption>
-        <figcaption>Kodak Tri-X en Olympus OM1,</figcaption>
-        <figcaption>28 de junio de 2025.</figcaption>
+        <figcaption>Teotihuacán. Kodak Tri-X en Olympus OM-1 el 28 de junio de 2025.</figcaption>
       </figure>
 
       <figure>
@@ -1016,9 +890,7 @@
           alt="Description of the photograph"
           loading="lazy"
         >
-        <figcaption>Pirámide de la Luna en Teotihuacán,</figcaption>
-        <figcaption>Kodak Tri-X en Olympus OM1,</figcaption>
-        <figcaption>28 de junio de 2025.</figcaption>
+        <figcaption>Pirámide de la Luna en Teotihuacán. Kodak Tri-X en Olympus OM-1 el 28 de junio de 2025.</figcaption>
       </figure>
 
       <!-- <figure>
@@ -1027,9 +899,7 @@
           alt="Description of the photograph"
           loading="lazy"
         >
-        <figcaption>Giana en Coyoacán,</figcaption>
-        <figcaption>Kodak Tri-X en Olympus OM1,</figcaption>
-        <figcaption>junio de 2025.</figcaption>
+        <figcaption>Giana en Coyoacán. Kodak Tri-X en Olympus OM-1. Junio de 2025.</figcaption>
       </figure> -->
 
       <figure>
@@ -1038,9 +908,7 @@
           alt="Description of the photograph"
           loading="lazy"
         >
-        <figcaption>Giana en Café Avellaneda,</figcaption>
-        <figcaption>Kodak Tri-X en Olympus OM1,</figcaption>
-        <figcaption>27 de junio de 2025.</figcaption>
+        <figcaption>Giana en Café Avellaneda. Kodak Tri-X en Olympus OM-1 el 27 de junio de 2025.</figcaption>
 
       </figure>
 
@@ -1050,9 +918,7 @@
           alt="Description of the photograph"
           loading="lazy"
         >
-        <figcaption>Un muchacho con sombrero me pidió una foto en la carretera Picacho-Ajusco,</figcaption>
-        <figcaption>Expired Kodak Vision 3 en Olympus OM1,</figcaption>
-        <figcaption>mayo de 2025.</figcaption>
+        <figcaption>Un muchacho con sombrero me pidió una foto en la carretera Picacho-Ajusco. Expired Kodak Vision 3 en Olympus OM-1. Mayo de 2025.</figcaption>
       </figure>
 
       <figure>
@@ -1061,9 +927,7 @@
           alt="Description of the photograph"
           loading="lazy"
         >
-        <figcaption>El quiote de un maguey en la Facultad de Ciencias,</figcaption>
-        <figcaption>Expired Kodak Vision 3 en Olympus OM1,</figcaption>
-        <figcaption>mayo de 2025.</figcaption>
+        <figcaption>El quiote de un maguey en la Facultad de Ciencias. Expired Kodak Vision 3 en Olympus OM-1. Mayo de 2025.</figcaption>
       </figure>
 
       <figure>
@@ -1074,9 +938,7 @@
           width="3009"
           height="1995"
         >
-        <figcaption>Facultad de Ciencias UNAM,</figcaption>
-        <figcaption>Expired Kodak Vision 3 en Olympus OM1,</figcaption>
-        <figcaption>mayo de 2025.</figcaption>
+        <figcaption>Facultad de Ciencias UNAM. Expired Kodak Vision 3 en Olympus OM-1. Mayo de 2025.</figcaption>
       </figure>
 
       <figure>
@@ -1087,9 +949,7 @@
           width="2920"
           height="1936"
         >
-        <figcaption>Emiliano en la terraza del Instituto de Matemáticas,</figcaption>
-        <figcaption>Expired Kodak Vision 3 en Olympus OM1,</figcaption>
-        <figcaption>mayo de 2025.</figcaption>
+        <figcaption>Emiliano en la terraza del Instituto de Matemáticas. Expired Kodak Vision 3 en Olympus OM-1. Mayo de 2025.</figcaption>
       </figure>
 
       <figure>
@@ -1100,9 +960,7 @@
           width="2815"
           height="1866"
         >
-        <figcaption>Alberca de Ciudad Universitaria,</figcaption>
-        <figcaption>Expired Kodak Vision 3 en Olympus OM1,</figcaption>
-        <figcaption>mayo de 2025.</figcaption>
+        <figcaption>Alberca de Ciudad Universitaria. Expired Kodak Vision 3 en Olympus OM-1. Mayo de 2025.</figcaption>
       </figure>
 
       <figure>
@@ -1113,9 +971,7 @@
           width="2957"
           height="1961"
         >
-        <figcaption>Biblioteca Central de Ciudad Universitaria,</figcaption>
-        <figcaption>Expired Kodak Vision 3 en Olympus OM1,</figcaption>
-        <figcaption>mayo de 2025.</figcaption>
+        <figcaption>Biblioteca Central de Ciudad Universitaria. Expired Kodak Vision 3 en Olympus OM-1. Mayo de 2025.</figcaption>
       </figure>
 
       <figure>
@@ -1126,9 +982,7 @@
           width="2834"
           height="1879"
         >
-        <figcaption>Biblioteca Central de Ciudad Universitaria,</figcaption>
-        <figcaption>Expired Kodak Vision 3 en Olympus OM1,</figcaption>
-        <figcaption>mayo de 2025.</figcaption>
+        <figcaption>Biblioteca Central de Ciudad Universitaria. Expired Kodak Vision 3 en Olympus OM-1. Mayo de 2025.</figcaption>
       </figure>
 
       <figure>
@@ -1139,9 +993,7 @@
           width="1909"
           height="2879"
         >
-        <figcaption>Gia echando gas en Tucson,</figcaption>
-        <figcaption>Expired Kodak UltraMax 400 en Olympus Accura,</figcaption>
-        <figcaption>abril de 2025.</figcaption>
+        <figcaption>Gia echando gas en Tucson. Expired Kodak UltraMax 400 en Olympus Accura. Abril de 2025.</figcaption>
       </figure>
 
       <!-- Back to top button -->
@@ -1171,30 +1023,30 @@
       });
     });
 
-    // Position one particular figure.
+    // Function to position one particular figure.    
     function placeFigure(figure) {
+
+      // Calculate the scale relative to a Wikipedia thumbnail.
+      const image = figure.querySelector('img');
+      const imageWidth = parseFloat(getComputedStyle(image).width);
+      figure.style.setProperty('--scale', imageWidth / 250);
 
       // Width of the usable browser viewport.
       const screenWidth = document.documentElement.clientWidth;
 
-      // Width of the entire figure:
-      // image + caption.
-      //
-      // translateX does not change this width, so we can safely
-      // measure it even if the figure has already been translated.
+      // Width of the entire figure.
       const figureWidth = figure.getBoundingClientRect().width;
 
-
-      // Horizontal space in which the figure is allowed to move.
-      // Math.max prevents freeSpace from becoming negative in case a figure somehow becomes wider than the screen.
+      // Available horizontal space.
       const freeSpace = Math.max(0, screenWidth - figureWidth);
 
-      // Convert the stored random number into an actual pixel position.
+      // Calculate the horizontal position.
       const x = figure.randomX * freeSpace;
 
-      // Move the entire figure, including its caption.
+      // Move the entire figure.
       figure.style.transform = `translateX(${x}px)`;
     }
+
 
     // Position every figure.
     function placeFigures() {
