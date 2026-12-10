@@ -2,6 +2,8 @@
 
 Things to do:
 
+- CV: 2027 scholarship
+
 - CV: attendance to AMS sectional meeting, Cascadia combinatorics.
 
 - CV: TA for summer 2026 term (MSAC) & ProbDyn Seminar

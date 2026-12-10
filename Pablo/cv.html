@@ -2,252 +2,470 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Pablo de la Fuente - CV</title>
 
-    <!-- Fonts -->
+    <!-- Local Chivo and Lora fonts, shared with the rest of the website. -->
     <link rel="stylesheet" href="../fonts.css">
+
     <style>
-      body {
-          min-height: 100dvh; /* Make the body at least as tall as the visible screen */
-          margin: 0; 
-          display: flex; 
-          flex-direction: column; /* Stack the back link, nav, and main content vertically */
-      }
-      h2 {
-          font-family: var(--font-sans);
-          text-decoration: underline;
-      }
-      
-      /* Back to home button */
-      .back {
-          font-family: var(--font-sans);
-          font-weight: bold;
-          text-decoration: none;
-          margin: 1rem 1rem 0.5rem;
-      }
+        /* 1. Page-wide defaults */
+        :root {
+            --side: clamp(1rem, 4cqw, 2.5rem); /* Responsive horizontal padding */
+            --rule: #aaa; /* Shared colour of the section rules */
+        }
 
-        /* Navigation menu */
-      nav {
-          font-family: var(--font-sans);
-      }
+        * {
+            box-sizing: border-box; /* Include padding and borders in widths */
+        }
 
-      .menu {
-          display: flex;
-          justify-content: space-around; /* Handles the space around each button. */
-          font-weight: bold;
-          margin: 0.75rem 0;
-      }
+        html {
+            background: white;
+            color: black;
+        }
 
-      .menu a {
-          text-decoration: none;
-      }
+        body {
+            margin: 0;
+            font-family: var(--font-sans); /* Chivo, defined in fonts.css */
+            font-size: 16px;
+            container-type: inline-size; /* Measure the usable page width */
+        }
 
-      /* Visited hyperlinks don't turn purple. */
-      a:visited{
-          color: blue;
-      }
+        a, a:visited {
+            color: blue; /* Keep visited links blue, as on contact.html */
+        }
+
+        a:focus-visible {
+            outline: 2px solid blue;
+            outline-offset: 3px;
+        }
+
+        /* 2. Site navigation */
+        .back {
+            display: block;
+            font-weight: bold;
+            text-decoration: none;
+            margin: 1rem 1rem 0.5rem;
+        }
+
+        .menu {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 0.25rem 0.5rem;
+            font-weight: bold;
+            margin: 0.75rem 0;
+        }
+
+        .menu a {
+            text-decoration: none;
+        }
+
+        /* 3. Width and position of the CV */
+        main {
+            --label: 12.5rem; /* Left column: section headings */
+            --gap: 2rem; /* Space between the two columns */
+            --measure: 47rem; /* Maximum width of the right column */
+            width: calc(100% - clamp(0rem, calc(100cqw - 61rem), 10rem));
+            max-width: calc(var(--label) + var(--gap) + var(--measure) + 2 * var(--side));
+            margin-left: clamp(0rem, calc(100cqw - 61rem), 10rem);
+            padding: 3rem var(--side) 4rem;
+            line-height: 1.4;
+            overflow-wrap: anywhere;
+        }
+
+        /* 4. Name, affiliation, and the two sets of CV links */
+        .cv-header {
+            margin-bottom: 2rem;
+        }
+
+        .document-label {
+            font-size: 0.82rem;
+            font-variant: small-caps;
+            color: #54595d;
+            letter-spacing: 0.035em;
+            margin: 0 0 0.15rem;
+        }
+
+        h1 {
+            font-family: var(--font-sans);
+            font-size: clamp(1.65rem, 3.6cqw, 2.5rem);
+            line-height: 1.18;
+            font-weight: 400;
+            margin: 0 0 0.4rem;
+        }
+
+        .subtitle {
+            margin: 0 0 0.65rem;
+            font-size: 1rem;
+        }
+
+        .resource-links {
+            display: flex;
+            gap: 0.85rem;
+            flex-wrap: wrap;
+            margin: 0 0 1.35rem;
+        }
+
+        .section-index {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.15rem 0.8rem;
+            font-size: 0.9rem;
+            max-width: 40rem; /* Balance the index over two lines on desktop */
+        }
+
+        .resource-links a, .section-index a, .back-to-top a {
+            text-decoration: none;
+        }
+
+        .resource-links a:hover, .section-index a:hover, .back-to-top a:hover {
+            text-decoration: underline;
+        }
+
+        /* 5. Ruled marginal index: one row for each CV section */
+        section {
+            display: grid;
+            grid-template-columns: var(--label) minmax(0, 1fr);
+            gap: var(--gap);
+            border-top: 1px solid var(--rule);
+            padding: 1.25rem 0 1.9rem;
+            scroll-margin-top: 1rem;
+        }
+
+        section:last-of-type {
+            border-bottom: 1px solid var(--rule);
+        }
+
+        h2 {
+            font-family: var(--font-serif); /* Lora */
+            font-size: 1.25rem;
+            line-height: 1.35;
+            font-weight: 400;
+            margin: 0;
+        }
+
+        .entries {
+            min-width: 0; /* Allow the right column to shrink */
+        }
+
+        /* 6. Individual academic entries */
+        .entry {
+            margin: 0 0 1.45rem;
+        }
+
+        .entry:last-child {
+            margin-bottom: 0;
+        }
+
+        .entry-title {
+            font-family: var(--font-serif); /* Lora Bold */
+            font-size: 1.1rem;
+            font-weight: 700;
+            line-height: 1.35;
+            margin: 0 0 0.22rem;
+        }
+
+        .meta {
+            font-family: var(--font-sans);
+            font-weight: 400;
+            font-size: 0.94rem;
+            color: #404040;
+            line-height: 1.45;
+            margin: 0;
+        }
+
+        .institution:not(.event-name) {
+            text-decoration: underline;
+            text-underline-offset: 0.12em;
+        }
+
+        .inline-date {
+            font-size: 0.875rem;
+            color: #54595d;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .detail {
+            font-size: 0.94rem;
+            color: #404040;
+            line-height: 1.45;
+            margin: 0;
+        }
+
+        .detail + .detail {
+            margin-top: 0.12em;
+        }
+
+        .meta + .detail, .entry-title + .detail {
+            margin-top: 0.15rem;
+        }
+
+        /* 7. Special cases */
+        #contributed-talks .entry-title {
+            font-style: italic;
+        }
+
+        #conference-participation .entry {
+            margin-bottom: 1.15rem;
+        }
+
+        #conference-participation .entry:last-child {
+            margin-bottom: 0;
+        }
+
+        .back-to-top {
+            margin: 1.4rem 0 0;
+        }
+
+        /* 8. Narrow screens: section headings move above their entries */
+        @container (max-width: 680px) {
+            main {
+                width: 100%;
+                max-width: none;
+                margin-left: 0;
+                padding-top: 1.75rem;
+            }
+
+            .menu {
+                font-size: 0.9rem;
+            }
+
+            section {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 0.8rem;
+            }
+        }
+
+        /* 9. Printing: hide navigation and avoid splitting entries */
+        @media print {
+            .back, body > nav, .resource-links, .section-index, .back-to-top {
+                display: none;
+            }
+
+            main {
+                width: 100%;
+                max-width: none;
+                margin: 0;
+                padding: 0;
+            }
+
+            .entry {
+                break-inside: avoid;
+            }
+
+            h2 {
+                break-after: avoid;
+            }
+        }
     </style>
-
 </head>
-
 <body>
+    <a class="back" href="../home" id="page-top">← Back to Home</a>
 
-    <a class="back" href="../home">← Back to Home</a>
-  
-    <nav>
-    <hr>
+    <nav aria-label="Site navigation">
+        <hr>
         <div class="menu">
-            <a href="../Pablo/contact">[Contact]</a>  
-            <span>[CV]</span> <!-- I use span so the flex works properly. This makes this element a container instead of just a text node. -->
+            <a href="../Pablo/contact">[Contact]</a>
+            <span aria-current="page">[CV]</span>
             <a href="../Pablo/about">[About this site]</a>
             <a href="../Pablo/links">[Links]</a>
         </div>
-    <hr>
+        <hr>
     </nav>
-      
+
     <main>
-        <h1 align="center">Pablo de la Fuente Parres Quintero</h1>
-        <h2>Education</h2>
-          <p>
-          <b>University of Victoria</b><br>
-          (Ongoing) -- <u>MSc in Mathematics</u><br>
-          Under the supervision of Prof. <a href="https://graymath24.github.io/webpage_G/" target="_blank">Gourab Ray</a>.
-          </p>
-          
-          <p>
-          <b>National Autonomous University of Mexico (UNAM)</b><br>
-          2020 - 2025 -- <u>BSc in Mathematics.</u><br>
-          Thesis: <a href="https://tesiunamdocumentos.dgb.unam.mx/ptd2025/jul_sep/0877309/Index.html">Operator Norm of Random Matrices and Wigner's Semicircle Law</a> under the supervision of Prof. <a href="https://sigma.iimas.unam.mx/laura/" target="_blank">Laura Eslava</a>.<br>
-          Graduated with honours.<br>
-          <a href="../images/SP26.webp" target="_blank">Honourable mention</a> in the Mexican Mathematical Society's <a href="https://www.smm.org.mx/premio-sotero-prieto/2026/1", target="_blank"> 2026 Sotero Prieto Prize </a> for the best undergraduate thesis in mathematics.
-          </p>
-          <br>
+        <header class="cv-header">
+            <p class="document-label">Curriculum vitae</p>
+            <h1>Pablo de la Fuente Parres Quintero</h1>
+            <p class="subtitle">MSc student in Mathematics, University of Victoria</p>
+            <!-- Place cv.pdf next to this HTML file, or change its href. -->
+            <p class="resource-links"><a href="cv.pdf">[CV in PDF]</a> <a href="https://arxiv.org/abs/2611.00698" rel="noopener noreferrer" target="_blank">[arXiv]</a></p>
+            <nav aria-label="CV sections" class="section-index">
+                <a href="#education">[Education]</a>
+                <a href="#publications">[Publications and preprints]</a>
+                <a href="#scholarships-and-awards">[Scholarships and Awards]</a>
+                <a href="#academic-projects">[Academic projects]</a>
+                <a href="#teaching-experience">[Teaching experience]</a>
+                <a href="#contributed-talks">[Contributed Talks]</a>
+                <a href="#conference-participation">[Conference Participation]</a>
+            </nav>
+        </header>
+        <section aria-labelledby="h-education" id="education">
+            <h2 id="h-education">Education</h2>
+            <div class="entries">
+                <article class="entry">
+                    <h3 class="entry-title">MSc in Mathematics</h3>
+                    <p class="meta"><span class="institution">University of Victoria</span> · <span class="inline-date">Ongoing</span></p>
+                    <p class="detail">Supervisor: Prof. <a href="https://graymath24.github.io/webpage_G/" rel="noopener noreferrer" target="_blank">Gourab Ray</a>.</p>
+                </article>
+                <article class="entry">
+                    <h3 class="entry-title">BSc in Mathematics</h3>
+                    <p class="meta"><span class="institution">National Autonomous University of Mexico (UNAM)</span> · <span class="inline-date">2020–2025</span></p>
+                    <p class="detail">Thesis: <a href="https://tesiunamdocumentos.dgb.unam.mx/ptd2025/jul_sep/0877309/Index.html">Operator Norm of Random Matrices and Wigner's Semicircle Law</a></p>
+                    <p class="detail">Supervisor: Prof. <a href="https://sigma.iimas.unam.mx/laura/" rel="noopener noreferrer" target="_blank">Laura Eslava</a>.</p>
+                    <p class="detail">Graduated with honours.</p>
+                    <p class="detail"><a href="../images/SP26.webp" rel="noopener noreferrer" target="_blank">Honourable mention</a> in the Mexican Mathematical Society's <a href="https://www.smm.org.mx/premio-sotero-prieto/2026/1" rel="noopener noreferrer" target="_blank"> 2026 Sotero Prieto Prize </a> for the best undergraduate thesis in mathematics.</p>
+                </article>
+            </div>
+        </section>
 
+        <section aria-labelledby="h-publications" id="publications">
+            <h2 id="h-publications">Publications and preprints</h2>
+            <div class="entries">
+                <article class="entry">
+                    <h3 class="entry-title">CLT for the Weight of the Minimum Spanning Arborescence in the Complete Directed Graph</h3>
+                    <p class="detail">Co-authored with <a href="https://bagchiswarnadeep-cpu.github.io/" rel="noopener noreferrer" target="_blank">Swarnadeep Bagchi</a> and <a href="https://sites.google.com/view/kesavkrishnan/" rel="noopener noreferrer" target="_blank">Kesav Krishnan</a>.</p>
+                    <p class="detail">Preprint · <a href="https://arxiv.org/abs/2611.00698">arXiv:2611.00698</a> · <span class="inline-date">October 31st, 2026</span></p>
+                </article>
+            </div>
+        </section>
 
-        <h2>Publications</h2>
-        <p>
-        <b>CLT for the Weight of the Minimum Spanning Arborescence in the Complete Directed Graph</b><br>
-        Co-authored with <a href="https://bagchiswarnadeep-cpu.github.io/" target="_blank">Swarnadeep Bagchi</a> and <a href="https://sites.google.com/view/kesavkrishnan/" target="_blank">Kesav Krishnan</a>.<br>
-        <a href="https://arxiv.org/abs/2611.00698" target="_blank">Preprint</a> posted on arXiv on October 31st, 2026.
-        </p>
+        <section aria-labelledby="h-scholarships-and-awards" id="scholarships-and-awards">
+            <h2 id="h-scholarships-and-awards">Scholarships and Awards</h2>
+            <div class="entries">
+                <article class="entry">
+                    <h3 class="entry-title"><i>Beca de Posgrado en Ciencia y Humanidades en el Extranjero</i></h3>
+                    <p class="meta"><span class="institution">SECIHTI (Mexican Secretariat of Science, Humanities, Technology and Innovation)</span> · <span class="inline-date">September 2026</span></p>
+                </article>
+                <article class="entry">
+                    <h3 class="entry-title">Betty and Gilbert Kennedy Graduate Scholarship in Mathematics and Statistics</h3>
+                    <p class="meta"><span class="institution">University of Victoria</span> · <span class="inline-date">January 2026</span></p>
+                    <p class="detail">Awarded to academically outstanding entering Masters or PhD students in the Department of Mathematics &amp; Statistics at the University of Victoria.</p>
+                </article>
+                <article class="entry">
+                    <h3 class="entry-title">Joseph Chell Graduate Scholarship in Mathematics</h3>
+                    <p class="meta"><span class="institution">University of Victoria</span> · <span class="inline-date">January 2026</span></p>
+                    <p class="detail">Awarded to academically outstanding graduate students entering the Department of Mathematics and Statistics at the University of Victoria.</p>
+                </article>
+                <article class="entry">
+                    <h3 class="entry-title">PAPIIT Program</h3>
+                    <p class="meta"><span class="institution">DGAPA-UNAM</span> · <span class="inline-date">September 2024–September 2025</span></p>
+                    <p class="detail">Awarded financial support to complete undergraduate thesis under the projects of Prof. Arno Siri-Jégousse (No. IN102824) and Prof. Laura Eslava (No. IN108525).</p>
+                </article>
+                <article class="entry">
+                    <h3 class="entry-title"><i>Beca completa de lugar</i></h3>
+                    <p class="meta"><span class="institution">Institute of Mathematics, UNAM</span> · <span class="inline-date">February 2023–August 2025</span></p>
+                    <p class="detail">Academic fellowship recipient under the mentorship of Prof. Laura Ortíz-Bobadilla and Prof. Darío Alatorre.</p>
+                    <p class="detail">It granted access to IM's colloquia, seminars, library, as well as a dedicated workspace within the institute.</p>
+                </article>
+                <article class="entry">
+                    <h3 class="entry-title">A. N. Kolmogorov National Mathematics Contest</h3>
+                    <p class="meta"><span class="institution">Anáhuac University</span> · <span class="inline-date">February 2020</span></p>
+                    <p class="detail">Achieved finalist status.</p>
+                </article>
+            </div>
+        </section>
 
-        <h2>Scholarships and Awards</h2>
+        <section aria-labelledby="h-academic-projects" id="academic-projects">
+            <h2 id="h-academic-projects">Academic projects</h2>
+            <div class="entries">
+                <article class="entry">
+                    <h3 class="entry-title">Laboratory of Mathematical Sonification and Visualization (LabVS)</h3>
+                    <p class="meta"><span class="institution">Institute of Mathematics, UNAM</span> · <span class="inline-date">February 2024–December 2024</span></p>
+                    <p class="detail">Collaborated on interdisciplinary projects under the guidance of Prof. Darío Alatorre, focusing on generating sound and visuals inspired by mathematical objects.</p>
+                </article>
+                <article class="entry">
+                    <h3 class="entry-title">"El Aleph" Art &amp; Science Festival</h3>
+                    <p class="meta"><span class="institution">UNAM</span> · <span class="inline-date">March 2024–May 2024</span></p>
+                    <p class="detail">Co-created the piece <a href="https://youtu.be/i2qcAvUaqG0" rel="noopener noreferrer" target="_blank">AI Requiem</a> with SEMIMUTICAS (Research Seminar on Music and Mathematics), TCUNAM (UNAM's Choreographic Workshop), OJUEM (UNAM's Juvenile Orchestra), and the Staccato Choir.</p>
+                    <p class="detail">Composed three musical pieces for chorus and orchestra inspired by Mozart's unfinished Requiem Mass, incorporating both modern technologies like custom AI models and traditional orchestration techniques.</p>
+                </article>
+                <article class="entry">
+                    <h3 class="entry-title">Junior Research Seminar</h3>
+                    <p class="meta"><span class="institution">Institute of Mathematics, UNAM</span> · <span class="inline-date">August 2023–December 2023</span></p>
+                    <p class="detail">Organized and coordinated a weekly seminar by undergraduate and graduate students, particularly IM scholarship recipients.</p>
+                </article>
+            </div>
+        </section>
 
-          <p>
-          <b><i>Beca de Posgrado en Ciencia y Humanidades en el Extranjero</i></b><br>
-          September 2026 -- SECIHTI (Mexican Secretariat of Science, Humanities, Technology and Innovation)
-          </p>
+        <section aria-labelledby="h-teaching-experience" id="teaching-experience">
+            <h2 id="h-teaching-experience">Teaching experience</h2>
+            <div class="entries">
+                <article class="entry">
+                    <h3 class="entry-title">TA for 151 (Finite Mathematics) and 301 (Complex Variables)</h3>
+                    <p class="meta"><span class="institution">University of Victoria</span> · <span class="inline-date">May 2026–August 2026</span></p>
+                    <p class="detail">Marked assignments and exams.</p>
+                </article>
+                <article class="entry">
+                    <h3 class="entry-title">TA for Honours Discrete Probability</h3>
+                    <p class="meta"><span class="institution">Faculty of Science, UNAM</span> · <span class="inline-date">January 2025–May 2025</span></p>
+                    <p class="detail">TA for Prof. <a href="https://sigma.iimas.unam.mx/laura/" rel="noopener noreferrer" target="_blank">Laura Eslava</a> and Prof. <a href="https://www.saraiht.com/" rel="noopener noreferrer" target="_blank">Saraí Hernández-Torres</a>.</p>
+                    <p class="detail">Conducted sessions twice a week and held office hours.</p>
+                </article>
+                <article class="entry">
+                    <h3 class="entry-title">TA for Stochastic Processes</h3>
+                    <p class="meta"><span class="institution">Faculty of Science, UNAM</span> · <span class="inline-date">August 2024–December 2024</span></p>
+                    <p class="detail">TA for Prof. María Asunción Begoña Fernández.</p>
+                    <p class="detail">Conducted sessions twice a week, held office hours, and marked assignments.</p>
+                    <p class="detail">Also held sessions about computer simulations.</p>
+                </article>
+            </div>
+        </section>
 
-          <p>
-          <b>Betty and Gilbert Kennedy Graduate Scholarship in Mathematics and Statistics</b><br>
-          January 2026 -- <u>University of Victoria</u><br>
-          Awarded to academically outstanding entering Masters or PhD students in the Department of Mathematics & Statistics at the University of Victoria.
-          </p>
+        <section aria-labelledby="h-contributed-talks" id="contributed-talks">
+            <h2 id="h-contributed-talks">Contributed Talks</h2>
+            <div class="entries">
+                <article class="entry">
+                    <h3 class="entry-title">Random Lipschitz Functions on Regular Trees</h3>
+                    <p class="meta"><span class="institution">Institute of Mathematics, UNAM</span> · <span class="inline-date">August 19, 2026</span></p>
+                    <p class="detail">Presented at <a href="https://emialvarezg.github.io/tardeada_aleatoria/" rel="noopener noreferrer" target="_blank">Tardeada aleatoria</a>.</p>
+                </article>
+                <article class="entry">
+                    <h3 class="entry-title">Wigner's Semicircle Law</h3>
+                    <p class="meta"><span class="institution">Institute of Mathematics, UNAM</span> · <span class="inline-date">December 4, 2025</span></p>
+                    <p class="detail">Presented at the Junior Seminar.</p>
+                </article>
+                <article class="entry">
+                    <h3 class="entry-title">Wigner's Semicircle Law</h3>
+                    <p class="meta"><span class="institution">Meritorious Autonomous University of Puebla (BUAP)</span> · <span class="inline-date">October 23, 2025</span></p>
+                    <p class="detail">Presented at the 58th National Congress of the Mexican Mathematical Society.</p>
+                </article>
+                <article class="entry">
+                    <h3 class="entry-title">The Machine is Learning: Research on Artificial Intelligence, Art, and Complexity</h3>
+                    <p class="meta"><span class="institution">Center for Complexity Sciences (C3), UNAM</span> · <span class="inline-date">June 12, 2025</span></p>
+                    <p class="detail">Presented at "AFTER" Seminar alongside SEMIMUTICAS.</p>
+                </article>
+                <article class="entry">
+                    <h3 class="entry-title">Digital Zombies: Philosophical and Mathematical Problems of Composing with AI</h3>
+                    <p class="meta"><span class="institution">Digital Culture Center (CDD)</span> · <span class="inline-date">May 23, 2025</span></p>
+                    <p class="detail">Presented alongside SEMIMUTICAS in Mexico City.</p>
+                </article>
+                <article class="entry">
+                    <h3 class="entry-title">The Sixth Finger of Artificial Intelligences: Relational Memory Spaces in Machines and Humans</h3>
+                    <p class="meta"><span class="institution event-name">Transferencias Aurales: Second Latin American Meeting of Music and Technology</span> · <span class="inline-date">November 12, 2024</span></p>
+                    <p class="detail">Presented alongside SEMIMUTICAS in Mexico City.</p>
+                </article>
+                <article class="entry">
+                    <h3 class="entry-title">The Perfect Party Doesn't Exist: A Ramsey Theory Perspective</h3>
+                    <p class="meta"><span class="institution">Institute of Mathematics, UNAM</span> · <span class="inline-date">December 2, 2022</span></p>
+                    <p class="detail">Presented at the Junior Research Seminar.</p>
+                </article>
+            </div>
+        </section>
 
-          <p>
-          <b>Joseph Chell Graduate Scholarship in Mathematics</b><br>
-          January 2026 -- <u>University of Victoria</u><br>
-          Awarded to academically outstanding graduate students entering the Department of Mathematics and Statistics at the University of Victoria.
-          </p>
-
-          <p>
-          <b>PAPIIT Program </b><br>
-          September 2024 - September 2025 -- <u>DGAPA-UNAM</u><br>
-          Awarded financial support to complete undergraduate thesis under the projects of Prof. Arno Siri-Jégousse (No. IN102824) and Prof. Laura Eslava (No. IN108525).
-          </p>
-
-          <p>
-          <b><i>Beca completa de lugar</i></b><br>
-          February 2023 - August 2025 -- <u>Institute of Mathematics, UNAM</u><br>
-          Academic fellowship recipient under the mentorship of Prof.
-          Laura Ortíz-Bobadilla and Prof. Darío Alatorre. It granted access to IM's colloquia, seminars, library,
-          as well as a dedicated workspace within the institute.
-          </p>
-
-          <p>
-          <b>A. N. Kolmogorov National Mathematics Contest</b><br>
-          February 2020 -- <u>Anáhuac University</u><br>
-          Achieved finalist status.
-          </p><br>
-
-
-      <h2>Academic projects</h2>
-
-        <p>
-        <b>Laboratory of Mathematical Sonification and Visualization (LabVS)</b><br>
-        February 2024 - December 2024 -- <u>Institute of Mathematics, UNAM</u><br>
-        Collaborated on interdisciplinary projects under the guidance of Prof. Darío Alatorre, 
-        focusing on generating sound and visuals inspired by mathematical objects.
-        </p>
-
-        <p>
-        <b>"El Aleph" Art & Science Festival</b><br>
-        March 2024 - May 2024 -- <u>UNAM</u><br>
-        Co-created the piece <a href="https://youtu.be/i2qcAvUaqG0" target="_blank">AI Requiem</a> with SEMIMUTICAS 
-        (Research Seminar on Music and Mathematics), TCUNAM (UNAM's Choreographic Workshop), OJUEM (UNAM's Juvenile Orchestra), 
-        and the Staccato Choir. Composed three musical pieces for chorus and orchestra inspired by Mozart's unfinished Requiem Mass, 
-        incorporating both modern technologies like custom AI models and traditional orchestration techniques.
-        </p>
-
-        <p>
-        <b>Junior Research Seminar</b><br>
-        August 2023 - December 2023 -- <u>Institute of Mathematics, UNAM</u><br>
-        Organized and coordinated a weekly seminar by undergraduate and graduate students, particularly IM scholarship recipients.
-        </p><br>
-
-
-      <h2>Teaching experience</h2>
-
-       <p>
-       <b>TA for 151 (Finite Mathematics) and 301 (Complex Variables)</b><br>
-       May 2026 -  August 2026 -- <u>University of Victoria</u><br>
-       Marked assignments and exams.
-       </p>
-
-       <p>
-       <b>TA for Honours Discrete Probability</b><br>
-       January 2025 - May 2025 -- <u>Faculty of Science, UNAM</u><br>
-       TA for Prof. <a href="https://sigma.iimas.unam.mx/laura/" target="_blank">Laura Eslava</a> 
-       and Prof. <a href="https://www.saraiht.com/" target="_blank">Saraí Hernández-Torres</a>.<br>
-       Conducted sessions twice a week and held office hours.
-       </p>
-
-       <p>
-       <b>TA for Stochastic Processes</b><br>
-       August 2024 - December 2024 -- <u>Faculty of Science, UNAM</u><br>
-       TA for Prof. María Asunción Begoña Fernández.<br>
-       Conducted sessions twice a week, held office hours, and marked assignments. Also held sessions about computer simulations.
-       </p><br>
-
-
-      <h2>Contributed Talks</h2>
-
-      <p>
-      <b>Random Lipschitz Functions on Regular Trees</b><br>
-      August 19, 2026 -- <u>Institute of Mathematics, UNAM</u><br>
-      Presented at <a href="https://emialvarezg.github.io/tardeada_aleatoria/" target="_blank">Tardeada aleatoria</a>.
-      </p>
-
-      <p>
-      <b>Wigner's Semicircle Law</b><br>
-      December 4, 2025 -- <u>Institute of Mathematics, UNAM</u><br>
-      Presented at the Junior Seminar.
-      </p>
-
-      <p>
-      <b>Wigner's Semicircle Law</b><br>
-      October 23, 2025 -- <u>Meritorious Autonomous University of Puebla (BUAP)</u><br>
-      Presented at the 58th National Congress of the Mexican Mathematical Society.
-      </p>
-
-      <p>
-      <b>The Machine is Learning: Research on Artificial Intelligence, Art, and Complexity</b><br>
-      June 12, 2025 -- <u>Center for Complexity Sciences (C3), UNAM</u><br>
-      Presented at "AFTER" Seminar alongside SEMIMUTICAS.
-      </p>
-
-      <p>
-      <b>Digital Zombies: Philosophical and Mathematical Problems of Composing with AI</b><br>
-      May 23, 2025 -- <u>Digital Culture Center (CDD)</u><br>
-      Presented alongside SEMIMUTICAS in Mexico City.
-      </p>
-
-      <p>
-      <b>The Sixth Finger of Artificial Intelligences: Relational Memory Spaces in Machines and Humans</b><br>
-      November 12, 2024 -- <u>Transferencias Aurales: Second Latin American Meeting of Music and Technology</u><br>
-      Presented alongside SEMIMUTICAS in Mexico City.
-      </p>
-
-      <p>
-      <b>The Perfect Party Doesn't Exist: A Ramsey Theory Perspective</b><br>
-      December 2, 2022 -- <u>Institute of Mathematics, UNAM</u><br>
-      Presented at the Junior Research Seminar.
-      </p><br>
-
-
-    <h2>Conference Participation</h2>
-
-    <p>
-    <b>XV Probability and Stochastic Processes Symposium</b><br>
-    November 10-14, 2025 -- <u>Autonomous University of Sonora, Hermosillo</u>
-    </p>
-
-    <p>
-    <b>58th National Congress of the Mexican Mathematical Society</b><br>
-    October 19-24, 2025 -- <u>Meritorious Autonomous University of Puebla (BUAP)</u>
-    </p>
-
-    <p>
-    <b>The changing (of) times. A conference in honor of María Emilia Caballero</b><br>
-    January 13-17, 2025 -- <u>Autonomous University of Yucatán, Mérida</u>
-    </p>
-
-    <p>
-    <b>SLP-CDMX Joint School on Dynamics, Combinatorics, and Probability</b><br>
-    July 15-19, 2024 -- <u>Autonomous University of San Luis Potosí</u>
-    </p>
-    
+        <section aria-labelledby="h-conference-participation" id="conference-participation">
+            <h2 id="h-conference-participation">Conference Participation</h2>
+            <div class="entries">
+                <article class="entry">
+                    <h3 class="entry-title">XV Probability and Stochastic Processes Symposium</h3>
+                    <p class="meta"><span class="institution">Autonomous University of Sonora, Hermosillo</span> · <span class="inline-date">November 10–14, 2025</span></p>
+                </article>
+                <article class="entry">
+                    <h3 class="entry-title">58th National Congress of the Mexican Mathematical Society</h3>
+                    <p class="meta"><span class="institution">Meritorious Autonomous University of Puebla (BUAP)</span> · <span class="inline-date">October 19–24, 2025</span></p>
+                </article>
+                <article class="entry">
+                    <h3 class="entry-title">The changing (of) times. A conference in honor of María Emilia Caballero</h3>
+                    <p class="meta"><span class="institution">Autonomous University of Yucatán, Mérida</span> · <span class="inline-date">January 13–17, 2025</span></p>
+                </article>
+                <article class="entry">
+                    <h3 class="entry-title">SLP-CDMX Joint School on Dynamics, Combinatorics, and Probability</h3>
+                    <p class="meta"><span class="institution">Autonomous University of San Luis Potosí</span> · <span class="inline-date">July 15–19, 2024</span></p>
+                </article>
+            </div>
+        </section>
+        <p class="back-to-top"><a href="#page-top">[Back to top]</a></p>
     </main>
 
 </body>
