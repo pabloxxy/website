@@ -6,9 +6,7 @@ Things to do:
 
 - CV: attendance to AMS sectional meeting, Cascadia combinatorics.
 
-- CV: TA for summer 2026 term (MSAC) & ProbDyn Seminar
-
-- CV style
+- CV: TA for summer 2026 term (MSAC)
 
 - Footer: CC license & AI disclaimer
 
