@@ -25,7 +25,10 @@
         }
 
         body {
+            min-height: 100dvh;
             margin: 0;
+            display: flex;
+            flex-direction: column;
             font-family: var(--font-sans); /* Chivo, defined in fonts.css */
             font-size: 16px;
             container-type: inline-size; /* Measure the usable page width */
@@ -42,17 +45,19 @@
 
         /* 2. Site navigation */
         .back {
-            display: block;
+            font-family: var(--font-sans);
             font-weight: bold;
             text-decoration: none;
             margin: 1rem 1rem 0.5rem;
         }
 
+        body > nav {
+            font-family: var(--font-sans);
+        }
+
         .menu {
             display: flex;
             justify-content: space-around;
-            flex-wrap: wrap;
-            gap: 0.25rem 0.5rem;
             font-weight: bold;
             margin: 0.75rem 0;
         }
@@ -77,14 +82,6 @@
         /* 4. Name, affiliation, and the two sets of CV links */
         .cv-header {
             margin-bottom: 2rem;
-        }
-
-        .document-label {
-            font-size: 0.82rem;
-            font-variant: small-caps;
-            color: #54595d;
-            letter-spacing: 0.035em;
-            margin: 0 0 0.15rem;
         }
 
         h1 {
@@ -227,10 +224,6 @@
                 padding-top: 1.75rem;
             }
 
-            .menu {
-                font-size: 0.9rem;
-            }
-
             section {
                 grid-template-columns: minmax(0, 1fr);
                 gap: 0.8rem;
@@ -276,7 +269,6 @@
 
     <main>
         <header class="cv-header">
-            <p class="document-label">Curriculum vitae</p>
             <h1>Pablo de la Fuente Parres Quintero</h1>
             <p class="subtitle">MSc student in Mathematics, University of Victoria</p>
             <!-- Place cv.pdf next to this HTML file, or change its href. -->
