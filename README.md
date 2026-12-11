@@ -2,6 +2,8 @@
 
 Things to do:
 
+- Poesía: checar lang="es"
+
 - CV: 2027 scholarship
 
 - CV: attendance to AMS sectional meeting, Cascadia combinatorics.
