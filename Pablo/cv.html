@@ -79,7 +79,7 @@
             overflow-wrap: anywhere;
         }
 
-        /* 4. Name, affiliation, and the two sets of CV links */
+        /* 4. Name, affiliation, and resource link */
         .cv-header {
             margin-bottom: 2rem;
         }
@@ -101,23 +101,11 @@
             display: flex;
             gap: 0.85rem;
             flex-wrap: wrap;
-            margin: 0 0 1.35rem;
+            margin: 0;
         }
 
-        .section-index {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.15rem 0.8rem;
-            font-size: 0.9rem;
-            max-width: 40rem; /* Balance the index over two lines on desktop */
-        }
-
-        .resource-links a, .section-index a, .back-to-top a {
+        .resource-links a, .back-to-top a {
             text-decoration: none;
-        }
-
-        .resource-links a:hover, .section-index a:hover, .back-to-top a:hover {
-            text-decoration: underline;
         }
 
         /* 5. Ruled marginal index: one row for each CV section */
@@ -127,7 +115,6 @@
             gap: var(--gap);
             border-top: 1px solid var(--rule);
             padding: 1.25rem 0 1.9rem;
-            scroll-margin-top: 1rem;
         }
 
         section:last-of-type {
@@ -232,7 +219,7 @@
 
         /* 9. Printing: hide navigation and avoid splitting entries */
         @media print {
-            .back, body > nav, .resource-links, .section-index, .back-to-top {
+            .back, body > nav, .resource-links, .back-to-top {
                 display: none;
             }
 
@@ -273,15 +260,6 @@
             <p class="subtitle">MSc student in Mathematics, University of Victoria</p>
             <!-- Place cv.pdf next to this HTML file, or change its href. -->
             <p class="resource-links"><a href="cv.pdf">[CV in PDF]</a> <a href="https://arxiv.org/abs/2611.00698" rel="noopener noreferrer" target="_blank">[arXiv]</a></p>
-            <nav aria-label="CV sections" class="section-index">
-                <a href="#education">[Education]</a>
-                <a href="#publications">[Publications and preprints]</a>
-                <a href="#scholarships-and-awards">[Scholarships and Awards]</a>
-                <a href="#academic-projects">[Academic projects]</a>
-                <a href="#teaching-experience">[Teaching experience]</a>
-                <a href="#contributed-talks">[Contributed Talks]</a>
-                <a href="#conference-participation">[Conference Participation]</a>
-            </nav>
         </header>
         <section aria-labelledby="h-education" id="education">
             <h2 id="h-education">Education</h2>
