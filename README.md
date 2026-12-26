@@ -36,6 +36,8 @@ Things to do:
 
 Photography websites:
 
+- https://alibosworth.com/ (I like the file names)
+
 - https://sophiaschweizer.com/photo
 
 - https://jannatew.com/

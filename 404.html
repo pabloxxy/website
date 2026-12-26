@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>404</title>
 
+  <!-- Fonts -->
+  <link rel="preload" href="/fonts/lora-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/Chivo-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/fonts.css">
+
   <style>
     body {
       margin: 0;
@@ -12,11 +17,34 @@
       display: grid;
       grid-template-rows: 10% 80% 10%;
       place-items: center;
+      font-family: 'Lora', serif;
+    }
+
+    button {
+        font-family: 'Chivo', sans-serif;
+    }
+
+    figure {
+      margin: 0;
+      height: 100%;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
     }
 
     img {
       max-width: 90vw;
-      max-height: 100%;
+      min-height: 0;
+      object-fit: contain;
+    }
+
+    figcaption {
+      text-align: center;
+      font-style: italic;
+      font-family: 'Chivo', sans-serif;
     }
   </style>
 </head>
@@ -25,17 +53,30 @@
 
   <div>404: Not Found</div>
 
-  <img id="photo" alt="404 gallery photo">
+  <figure>
+    <img id="photo" alt="">
+    <figcaption id="caption" aria-live="polite"></figcaption>
+  </figure>
 
   <div>
-    <button onclick="changePhoto(-1)">&larr;</button>
-    <button onclick="changePhoto(1)">&rarr;</button>
+    <button aria-label="Previous artwork" onclick="changePhoto(-1)">&larr;</button>
+    <button aria-label="Next artwork" onclick="changePhoto(1)">&rarr;</button>
   </div>
 
   <script>
     const photos = [
-      '/images/404-test1.jpg',
-      '/images/404-test2.jpg'
+      {
+        src: '/images/404-test1.jpg',
+        artist: 'IGNA',
+        year: '2026',
+        alt: 'Pending'
+      },
+      {
+        src: '/images/404-test2.jpg',
+        artist: 'IGNA',
+        year: '2026',
+        alt: 'Pending'
+      }
     ];
 
     // Shuffle once when the page loads (Fisher-Yates).
@@ -45,14 +86,26 @@
     }
 
     const photo = document.getElementById('photo');
+    const caption = document.getElementById('caption');
     let index = 0;
 
     function changePhoto(step) {
       index = (index + step + photos.length) % photos.length;
-      photo.src = photos[index];
+      const artwork = photos[index];
+
+      photo.src = artwork.src;
+      photo.alt = artwork.alt;
+      caption.textContent = `${artwork.artist}, ${artwork.year}.`;
     }
 
     changePhoto(0); // Show the first photo.
+
+    // Change photos using the keyboard.
+    document.addEventListener('keydown', event => {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.key === 'ArrowLeft') changePhoto(-1);
+      if (event.key === 'ArrowRight') changePhoto(1);
+    });
   </script>
 
 </body>
