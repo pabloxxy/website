@@ -2,10 +2,58 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Error 404</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100dvh;
+      display: grid;
+      grid-template-rows: 10% 80% 10%;
+      place-items: center;
+    }
+
+    img {
+      max-width: 90vw;
+      max-height: 100%;
+    }
+  </style>
 </head>
+
 <body>
-  Error 404
+
+  <div>404: Not Found</div>
+
+  <img id="photo" alt="404 gallery photo">
+
+  <div>
+    <button onclick="changePhoto(-1)">Previous</button>
+    <button onclick="changePhoto(1)">Next</button>
+  </div>
+
+  <script>
+    const photos = [
+      '/images/404-test1.jpg',
+      '/images/404-test2.jpg'
+    ];
+
+    // Shuffle once when the page loads (Fisher-Yates).
+    for (let i = photos.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [photos[i], photos[j]] = [photos[j], photos[i]];
+    }
+
+    const photo = document.getElementById('photo');
+    let index = 0;
+
+    function changePhoto(step) {
+      index = (index + step + photos.length) % photos.length;
+      photo.src = photos[index];
+    }
+
+    changePhoto(0); // Show the first photo.
+  </script>
+
 </body>
 </html>

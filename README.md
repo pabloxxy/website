@@ -2,11 +2,7 @@
 
 Things to do:
 
-- Poesía: checar lang="es"
-
-- CV: 2027 scholarship
-
-- CV: attendance to AMS sectional meeting, Cascadia combinatorics.
+- Poesía: checar lang="es" y otros lang adentro de los poemas y artículos
 
 - CV: TA for summer 2026 term (MSAC)
 
