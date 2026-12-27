@@ -52,4 +52,4 @@ Photography websites:
 
 - https://www.gregoryhalpern.com/
 
-- https://www.bryanschutmaat.co/work/living-dry/Users/pablodelafuente/Desktop/00.png
+- https://www.bryanschutmaat.co/work/living-dry
