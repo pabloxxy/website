@@ -4,6 +4,8 @@ Things to do:
 
 - Poesía: checar lang="es" y otros lang adentro de los poemas y artículos
 
+- Poesía: agregar autor a <title>
+
 - CV: TA for summer 2026 term (MSAC)
 
 - Footer: CC license & AI disclaimer
@@ -28,9 +30,13 @@ Things to do:
 
 - Metadata
 
-- Add a site map? https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap?sjid=1419936015672650813-NC&visit_id=638858613004960642-1071377712&rd=1
 
 
+Constantemente checar:
+
+- Sitemap actualizado
+
+- CV actualizado
 
 
 
