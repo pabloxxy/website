@@ -53,13 +53,26 @@
     video, img {
       /* Always stays fully in screen */
       height: min(100vh, 100vw);
+      display: block; /* eliminate the small baseline spacing that inline images and videos can introduce */
+    }
+
+    /* Prevent showing the text before loading the animation */
+    @media (scripting: enabled) {
+      #animation-link {
+        color: white;
+        text-decoration: none;
+      }
     }
   </style>
 </head>
 <body>
 
-  <main> <!-- Main tag is mostly for screen readers and SEO -->
-  <a href="/home" id="animation-link"></a>
+  <!-- The <main> and its content are mostly for SEO and screen readers -->
+  <main>
+    <a href="/home" id="animation-link"
+       aria-label="Enter Pablo de la Fuente's website">
+      Pablo de la Fuente
+    </a>
   </main>
 
   <!-- This finds out if the user is in mobile to load a .apng (which autoplays in every browser (even mobile) but is larger) or a .mp4 which works better in desktop browsers. -->
