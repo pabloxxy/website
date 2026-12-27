@@ -2,6 +2,8 @@
 
 Things to do:
 
+- Home: accessibility, reduced motion, keyboard controls, etc.
+
 - Poesía: checar lang="es" y otros lang adentro de los poemas y artículos
 
 - Poesía: agregar autor a <title>
@@ -20,7 +22,7 @@ Things to do:
 
 - Poesía2: microedición crítica, textos de sala, flyers, etc.
 
-- Add canonical link to every page
+- Add missing canonical link to every page (mostly poems). Copy the ones on the sitemap.
 
 - Favicon
 
