@@ -8,8 +8,6 @@ Things to do:
 
 - Poesía: agregar autor a <title>
 
-- CV: TA for summer 2026 term (MSAC)
-
 - Footer: CC license & AI disclaimer
 
 - Sotero Prieto (y otras constancias): está exagerado abrir toda una nueva ventana. Hacer algo como popup o algo así.
