@@ -36,7 +36,7 @@ Constantemente checar:
 
 - Sitemap actualizado
 
-- CV actualizado
+- CV actualizado (cambiar "last update")
 
 
 
