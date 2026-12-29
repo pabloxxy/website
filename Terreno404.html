@@ -34,6 +34,9 @@ var renderDistance = 5000;
 function setup() {
   createCanvas(windowWidth, windowHeight, WEBGL);
 
+  // Perlin noise parameters: octaves and strength of every octave. (4, 0.5) is default 
+  noiseDetail(4, 0.4);
+
   // Remove browser margins and scrollbars
   document.body.style.margin = "0";
   document.body.style.overflow = "hidden";
