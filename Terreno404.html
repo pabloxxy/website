@@ -11,16 +11,17 @@
 <script>
 var cols, rows;
 var scl = 20;
-var w = 2500;
-var h = 2000;
+var w = 2000;
+var h = 2500;
 
-var speed = 100;
+var speed = 50;
 var flying = 0;
 var rowOffset = 0;
+var zoom = 5;
 
 var terrain = [];
 
-var angleX = 2 * Math.PI / 5;
+var angleX = 5 * Math.PI / 11;
 var angleZ = Math.PI / 4;
 
 var cosX, sinX;
@@ -51,7 +52,7 @@ function setup() {
   cosZ = cos(angleZ);
   sinZ = sin(angleZ);
 
-  tanFov = tan(PI / 6);
+  tanFov = tan(PI / 6) / zoom;
 
   calculateCamera();
 
@@ -67,12 +68,12 @@ function setup() {
 function calculateCamera() {
   aspect = width / height;
 
-  cameraZ = height / 2 / tanFov;
+  cameraZ = height / 2 / tan(PI / 6);
 
   camera(0, 0, cameraZ, 0, 0, 0, 0, 1, 0);
 
   perspective(
-    PI / 3,
+    2 * atan(tanFov),
     aspect,
     10,
     renderDistance
@@ -98,7 +99,7 @@ function generateRow(row, y) {
     var xoff = x * 0.05;
 
     row[x] = floor(
-      map(noise(xoff, yoff), 0, 1, -100, 250) / scl
+      map(noise(xoff, yoff), 0, 1, -150, 170) / scl
     ) * scl;
   }
 }
@@ -130,7 +131,7 @@ function draw() {
   rotateZ(angleZ);
 
   // Appearance
-  fill(200, 200, 200);
+  fill(180, 180, 180);
   noStroke();
 
   ambientLight(120);
